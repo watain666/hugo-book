@@ -288,10 +288,25 @@ body[dir="rtl"] .book-menu {
 
   ul a {
     padding-bottom: 0;
+    display: block;
+  }
+
+  .book-search-title {
+    display: block;
   }
 
   small {
+    display: block;
     opacity: 0.5;
+  }
+
+  .book-search-excerpt {
+    display: block;
+    margin-top: $padding-4;
+    color: var(--body-font-color);
+    font-size: $font-size-14;
+    line-height: 1.6;
+    opacity: 0.85;
   }
 }
 
