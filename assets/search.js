@@ -33,9 +33,28 @@ import Fuse from '{{ "fuse.min.mjs" | relURL }}'
   }
 
   input.addEventListener('focus', init);
-  input.addEventListener('keyup', search);
+  input.addEventListener('compositionstart', () => {
+    isComposing = true;
+  });
+  input.addEventListener('compositionend', () => {
+    isComposing = false;
+    requestSearch();
+  });
+  input.addEventListener('input', (event) => {
+    if (!isComposing && !event.isComposing) {
+      requestSearch();
+    }
+  });
 
   document.addEventListener('keydown', focusOnKeyDown);
+
+  let isComposing = false;
+  let searchFrame;
+
+  function requestSearch() {
+    cancelAnimationFrame(searchFrame);
+    searchFrame = requestAnimationFrame(search);
+  }
 
   /**
    * @param {KeyboardEvent} event
@@ -75,6 +94,10 @@ import Fuse from '{{ "fuse.min.mjs" | relURL }}'
   }
 
   function search() {
+    if (!window.bookSearchIndex) {
+      return;
+    }
+
     while (results.firstChild) {
       results.removeChild(results.firstChild);
     }
