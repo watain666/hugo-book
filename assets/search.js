@@ -33,9 +33,28 @@
   }
 
   input.addEventListener('focus', init);
-  input.addEventListener('keyup', search);
+  input.addEventListener('compositionstart', () => {
+    isComposing = true;
+  });
+  input.addEventListener('compositionend', () => {
+    isComposing = false;
+    requestSearch();
+  });
+  input.addEventListener('input', (event) => {
+    if (!isComposing && !event.isComposing) {
+      requestSearch();
+    }
+  });
 
   document.addEventListener('keypress', focusSearchFieldOnKeyPress);
+
+  let isComposing = false;
+  let searchFrame;
+
+  function requestSearch() {
+    cancelAnimationFrame(searchFrame);
+    searchFrame = requestAnimationFrame(search);
+  }
 
   /**
    * @param {Event} event
@@ -81,6 +100,10 @@
   }
 
   function search() {
+    if (!window.bookSearchIndex) {
+      return;
+    }
+
     while (results.firstChild) {
       results.removeChild(results.firstChild);
     }
