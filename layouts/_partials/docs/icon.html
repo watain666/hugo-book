@@ -1,2 +1,2 @@
 {{- $icon := resources.GetMatch (printf "icons/%s.*" .) -}}
-{{- return $icon.RelPermalink -}}
+{{- return ($icon | fingerprint).RelPermalink -}}
