@@ -302,9 +302,9 @@ body[dir="rtl"] .book-menu {
 
   .book-search-excerpt {
     display: block;
-    margin-top: $padding-4;
+    margin-top: var(--space-4);
     color: var(--body-font-color);
-    font-size: $font-size-14;
+    font-size: var(--font-size-smaller);
     line-height: 1.6;
     opacity: 0.85;
   }
